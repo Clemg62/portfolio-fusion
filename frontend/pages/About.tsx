@@ -173,7 +173,7 @@ const AboutIT: React.FC = () => (
       role="Étudiant Développeur Frontend — BUT Informatique"
       bio="Curieux, rigoureux et autonome. J'aime transformer des problèmes techniques en solutions graphiques. À la recherche de nouveaux défis pour valider mes acquis et monter en compétences sur des projets réels."
       cta="Voir mes disponibilités"
-      profileImg="/profil.png"
+      profileImg="/images/profil.png"
     />
   </div>
 );
@@ -332,7 +332,7 @@ const AboutCreative: React.FC = () => (
       role="Créateur Visuel Freelance"
       bio="Passionné par l'image depuis toujours, j'accompagne particuliers et entreprises dans la création de leurs contenus vidéos. De la réflexion initiale à l'export final, je mets mon exigence technique et ma sensibilité artistique au service de votre projet."
       cta="Discutons de votre projet"
-      profileImg="/team/clement.png"
+      profileImg="/images/profil.png"
     />
   </div>
 );
