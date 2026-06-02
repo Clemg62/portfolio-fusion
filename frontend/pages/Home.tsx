@@ -22,6 +22,11 @@ export const Home: React.FC = () => {
         </div>
 
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+          <div className="flex justify-center mb-6">
+            <div className="w-28 h-28 md:w-36 md:h-36 rounded-full overflow-hidden border-4 border-white/30 shadow-2xl">
+              <img src="/images/profil.png" alt="Clement Gosse" className="w-full h-full object-cover" />
+            </div>
+          </div>
           <span className="inline-block py-1 px-4 rounded-full bg-white/10 border border-white/20 text-white/80 font-semibold text-sm mb-8">
             Disponible pour vos projets 2026
           </span>
