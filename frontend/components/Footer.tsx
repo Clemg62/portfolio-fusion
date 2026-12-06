@@ -1,73 +1,58 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Heart, Code, Film } from 'lucide-react';
-import { useMode } from '../context/ModeContext';
+import { Linkedin, Mail, Phone } from 'lucide-react';
 
-export const Footer: React.FC = () => {
-  const { mode } = useMode();
-  const accentColor = mode === 'it' ? 'text-indigo-600' : 'text-purple-600';
-  const hoverColor = mode === 'it' ? 'hover:text-indigo-600' : 'hover:text-purple-600';
-
-  return (
-    <footer className="bg-gray-50 border-t border-gray-100 pt-16 pb-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-
-          {/* Brand */}
-          <div className="space-y-4">
-            <h3 className={`font-bold text-2xl text-gray-900`}>
-              Clément <span className={accentColor}>Gosse</span>
-            </h3>
-            <p className="text-gray-500 text-sm leading-relaxed">
-              Étudiant en BUT Informatique en alternance & Créateur Visuel freelance.<br />
-              Drone · Vidéo · Développement Web.
-            </p>
-            <div className="flex items-center gap-3 pt-2">
-              <span className="flex items-center gap-1.5 text-xs font-medium text-indigo-600 bg-indigo-50 px-3 py-1.5 rounded-full">
-                <Code className="w-3 h-3" /> Développeur
-              </span>
-              <span className="flex items-center gap-1.5 text-xs font-medium text-purple-600 bg-purple-50 px-3 py-1.5 rounded-full">
-                <Film className="w-3 h-3" /> Créateur Visuel
-              </span>
-            </div>
-          </div>
-
-          {/* Navigation */}
-          <div>
-            <h4 className="font-bold text-gray-900 mb-4">Navigation</h4>
-            <ul className="space-y-2 text-sm text-gray-600">
-              <li><Link to="/" className={`${hoverColor} transition-colors`}>Accueil</Link></li>
-              <li><Link to="/about" className={`${hoverColor} transition-colors`}>Parcours / À propos</Link></li>
-              <li><Link to="/portfolio" className={`${hoverColor} transition-colors`}>Projets / Réalisations</Link></li>
-              <li><Link to="/contact" className={`${hoverColor} transition-colors`}>Contact</Link></li>
-            </ul>
-          </div>
-
-          {/* Legal & Contact */}
-          <div>
-            <h4 className="font-bold text-gray-900 mb-4">Légal</h4>
-            <ul className="space-y-2 text-sm text-gray-600 mb-6">
-              <li><Link to="/legal" className={`${hoverColor} transition-colors`}>Mentions Légales</Link></li>
-              <li><Link to="/privacy" className={`${hoverColor} transition-colors`}>Politique de Confidentialité</Link></li>
-              <li><Link to="/cookies" className={`${hoverColor} transition-colors`}>Cookies</Link></li>
-            </ul>
-            <h4 className="font-bold text-gray-900 mb-2">Contact</h4>
-            <ul className="space-y-1 text-sm text-gray-600">
-              <li>clementgosse83@gmail.com</li>
-              <li>France</li>
-            </ul>
-          </div>
+export const Footer: React.FC = () => (
+  <footer className="border-t border-white/10 bg-brand-ink pb-8 pt-16 text-white">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="grid grid-cols-1 gap-12 md:grid-cols-3">
+        <div className="space-y-4">
+          <h3 className="text-2xl font-extrabold">
+            Clément <span className="text-brand-lime">Gosse</span>
+          </h3>
+          <p className="text-sm leading-relaxed text-white/60">
+            Vidéaste et télépilote drone dans le Var.<br />
+            Réels, événements, sport, mariages, drone et motion design.
+          </p>
+          <a
+            href="https://www.linkedin.com/in/clément-gosse-6a7118215"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-brand-blue"
+          >
+            <Linkedin className="h-4 w-4" />
+          </a>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-sm text-gray-400">
-            © {new Date().getFullYear()} Clément Gosse. Tous droits réservés.
-          </p>
-          <div className="flex items-center text-sm text-gray-400 mt-4 md:mt-0">
-            Fait avec <Heart size={14} className="text-rose-400 mx-1 fill-current" /> en React & Tailwind
-          </div>
+        <div>
+          <h4 className="mb-4 font-bold">Navigation</h4>
+          <ul className="space-y-2 text-sm text-white/60">
+            <li><Link to="/" className="transition-colors hover:text-brand-lime">Accueil</Link></li>
+            <li><Link to="/portfolio" className="transition-colors hover:text-brand-lime">Réalisations</Link></li>
+            <li><Link to="/about" className="transition-colors hover:text-brand-lime">À propos</Link></li>
+            <li><Link to="/contact" className="transition-colors hover:text-brand-lime">Contact & devis</Link></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="mb-4 font-bold">Contact</h4>
+          <ul className="mb-6 space-y-2 text-sm text-white/60">
+            <li className="flex items-center gap-2"><Mail className="h-4 w-4" /> clementgosse83@gmail.com</li>
+            <li className="flex items-center gap-2"><Phone className="h-4 w-4" /> 06 46 52 53 43</li>
+          </ul>
+          <ul className="space-y-1 text-xs text-white/40">
+            <li><Link to="/legal" className="hover:text-white">Mentions légales</Link></li>
+            <li><Link to="/privacy" className="hover:text-white">Politique de confidentialité</Link></li>
+            <li><Link to="/cookies" className="hover:text-white">Cookies</Link></li>
+          </ul>
         </div>
       </div>
-    </footer>
-  );
-};
+
+      <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-8 text-sm text-white/40 md:flex-row">
+        <p>© {new Date().getFullYear()} Clément Gosse. Tous droits réservés.</p>
+        <Link to="/dev" className="hover:text-white">Profil développeur</Link>
+      </div>
+    </div>
+  </footer>
+);

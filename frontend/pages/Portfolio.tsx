@@ -1,20 +1,26 @@
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import {
   Briefcase, Code, Terminal, Database, Layout, FileText,
-  CheckCircle2, Film, Play, X
+  CheckCircle2, GraduationCap, Github
 } from 'lucide-react';
-import { useMode } from '../context/ModeContext';
-
-export const Portfolio: React.FC = () => {
-  const { isIT } = useMode();
-  return isIT ? <PortfolioIT /> : <PortfolioCreative />;
-};
+import { REALISATIONS, CATEGORIES, Categorie, Realisation } from '../data/realisations';
+import { VideoCard, VideoModal } from '../components/VideoCard';
 
 // ════════════════════════════════════════════
-// PORTFOLIO — MODE IT
+// DONNÉES — MODE IT
 // ════════════════════════════════════════════
 
-const IT_PROJECTS = [
+interface ITProject {
+  id: number;
+  title: string;
+  category: string;
+  description: string;
+  tech: string[];
+  icon: React.ReactNode;
+  githubUrl?: string;
+}
+
+const IT_PROJECTS: ITProject[] = [
   {
     id: 1,
     title: 'Hélia — Assistant Virtuel',
@@ -23,6 +29,7 @@ const IT_PROJECTS = [
       "Développement d'un assistant virtuel intelligent sous forme de Progressive Web App. Gestion des états complexes, interface utilisateur optimisée et déploiement sur Vercel.",
     tech: ['React', 'Vite', 'Tailwind CSS', 'Service Workers', 'TypeScript'],
     icon: <Layout className="w-6 h-6 text-indigo-500" />,
+    githubUrl: 'https://github.com/Clemg62',
   },
   {
     id: 2,
@@ -32,6 +39,7 @@ const IT_PROJECTS = [
       "Développement d'un jeu de plateau stratégique où le but est d'aligner plusieurs murs en poussant les cases du plateau. Implémentation complète de la logique de jeu.",
     tech: ['C', 'Python', 'Logique algorithmique'],
     icon: <Terminal className="w-6 h-6 text-emerald-500" />,
+    githubUrl: 'https://github.com/Clemg62',
   },
   {
     id: 3,
@@ -41,6 +49,7 @@ const IT_PROJECTS = [
       "Jeu de tour par tour (15 min/tour) inspiré de Daifen. Jouable de 5 à 30 joueurs simultanément. Gestion des données des joueurs et de l'état du serveur en temps réel.",
     tech: ['Java', 'SQL', 'YAML', 'Architecture Client/Serveur'],
     icon: <Database className="w-6 h-6 text-orange-500" />,
+    githubUrl: 'https://github.com/Clemg62',
   },
 ];
 
@@ -49,9 +58,9 @@ const EXPERIENCES = [
     id: 1,
     period: '2024 — 2026',
     role: 'Alternance Informatique',
-    company: 'Les Prairies de la Mer',
+    company: 'Groupe PDM · Les Prairies de la Mer',
     description:
-      "Application pratique des compétences de développement et gestion du parc/système informatique en milieu professionnel.",
+      "MCO de l'infrastructure réseau, support N1/N2 (10–15 tickets/jour), déploiement architecture LAN pour système de caisse, automatisations domotiques via Home Assistant.",
     isTech: true,
   },
   {
@@ -82,17 +91,40 @@ const EXPERIENCES = [
   },
 ];
 
+const FORMATIONS = [
+  {
+    id: 1,
+    period: '2024 — 2026',
+    diploma: 'BUT Informatique',
+    school: 'IUT de Nice · Site de Sophia-Antipolis',
+    description:
+      "Parcours logiciel et systèmes d'information. Alternance intégrée dès la 2ème année au sein du Groupe PDM.",
+  },
+  {
+    id: 2,
+    period: '2024',
+    diploma: 'Baccalauréat Général',
+    school: 'Spécialités Maths & NSI · Mention Bien',
+    description:
+      "Numérique et Sciences Informatiques (NSI) en spécialité, avec appétence pour les mathématiques et la logique.",
+  },
+];
+
 const SOFT_SKILLS = [
   "Créativité", "Rigueur", "Autonomie",
   "Esprit d'analyse", "Adaptabilité", "Travail en équipe",
 ];
 
-const PortfolioIT: React.FC = () => (
+// ════════════════════════════════════════════
+// PORTFOLIO — MODE IT
+// ════════════════════════════════════════════
+
+export const PortfolioIT: React.FC = () => (
   <div className="bg-gray-50 min-h-screen py-24 px-4 sm:px-6 lg:px-8">
-    <div className="max-w-6xl mx-auto">
+    <div className="max-w-6xl mx-auto space-y-20">
 
       {/* En-tête */}
-      <div className="mb-16">
+      <div>
         <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 tracking-tight">
           Mes Projets & Expériences
         </h1>
@@ -101,245 +133,177 @@ const PortfolioIT: React.FC = () => (
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-
-        {/* ── Projets + Soft skills (2 colonnes) ── */}
-        <div className="lg:col-span-2 space-y-8">
-          <h2 className="text-2xl font-bold text-gray-900 flex items-center border-b border-gray-200 pb-4">
-            <Code className="w-6 h-6 mr-3 text-indigo-600" />
-            Projets Académiques (SAÉ)
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {IT_PROJECTS.map((project) => (
-              <div
-                key={project.id}
-                className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow flex flex-col"
-              >
-                <div className="flex items-center justify-between mb-4">
-                  <div className="p-3 bg-gray-50 rounded-xl">{project.icon}</div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-gray-400">
-                    {project.category}
-                  </span>
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2">{project.title}</h3>
-                <p className="text-gray-600 text-sm mb-6 leading-relaxed flex-grow">
-                  {project.description}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {project.tech.map((t, idx) => (
-                    <span
-                      key={idx}
-                      className="px-3 py-1 bg-indigo-50 text-indigo-700 text-xs font-semibold rounded-lg"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
+      {/* ── FORMATION (pleine largeur) ── */}
+      <div>
+        <h2 className="text-2xl font-bold text-gray-900 flex items-center border-b border-gray-200 pb-4 mb-8">
+          <GraduationCap className="w-6 h-6 mr-3 text-amber-500" />
+          Formation
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {FORMATIONS.map((f) => (
+            <div key={f.id} className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex">
+              <div className="w-1.5 bg-amber-400 flex-shrink-0" />
+              <div className="p-7 flex flex-col gap-2 flex-1">
+                <time className="text-xs font-bold uppercase tracking-widest text-gray-400">{f.period}</time>
+                <h3 className="text-xl font-bold text-gray-900">{f.diploma}</h3>
+                <p className="text-amber-600 font-semibold text-sm">{f.school}</p>
+                <p className="text-gray-500 text-sm leading-relaxed mt-1">{f.description}</p>
               </div>
-            ))}
-          </div>
-
-          {/* Soft Skills */}
-          <h2 className="text-2xl font-bold text-gray-900 flex items-center border-b border-gray-200 pb-4 mt-16">
-            <FileText className="w-6 h-6 mr-3 text-indigo-600" />
-            Soft Skills
-          </h2>
-          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-wrap gap-4">
-            {SOFT_SKILLS.map((skill, index) => (
-              <div
-                key={index}
-                className="flex items-center bg-gray-50 px-4 py-2 rounded-lg border border-gray-100"
-              >
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 mr-2" />
-                <span className="text-gray-700 font-medium">{skill}</span>
-              </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
-
-        {/* ── Timeline Parcours Pro (1 colonne) ── */}
-        <div className="lg:col-span-1">
-          <h2 className="text-2xl font-bold text-gray-900 flex items-center border-b border-gray-200 pb-4 mb-8">
-            <Briefcase className="w-6 h-6 mr-3 text-indigo-600" />
-            Parcours Pro
-          </h2>
-
-          <div className="space-y-8 relative before:absolute before:inset-0 before:ml-2 before:-translate-x-px before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-gray-200 before:to-transparent">
-            {EXPERIENCES.map((exp) => (
-              <div
-                key={exp.id}
-                className="relative flex items-start gap-4"
-              >
-                {/* Dot */}
-                <div className="flex-shrink-0 mt-1 w-6 h-6 rounded-full border-4 border-white bg-indigo-100 flex items-center justify-center shadow-sm z-10">
-                  <div className={`w-2 h-2 rounded-full ${exp.isTech ? 'bg-indigo-600' : 'bg-gray-400'}`} />
-                </div>
-                <div className="p-4 rounded-xl bg-white shadow-sm border border-gray-100 flex-grow">
-                  <h4 className="font-bold text-gray-900 text-sm">{exp.role}</h4>
-                  <div className="text-indigo-600 font-medium text-xs mt-0.5 mb-1">{exp.company}</div>
-                  <time className="block text-xs font-semibold text-gray-400 mb-2 uppercase tracking-wide">
-                    {exp.period}
-                  </time>
-                  <p className="text-xs text-gray-600 leading-relaxed">{exp.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
       </div>
+
+      {/* ── PARCOURS PRO (pleine largeur) ── */}
+      <div>
+        <h2 className="text-2xl font-bold text-gray-900 flex items-center border-b border-gray-200 pb-4 mb-8">
+          <Briefcase className="w-6 h-6 mr-3 text-indigo-600" />
+          Parcours Pro
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {EXPERIENCES.map((exp) => (
+            <div key={exp.id} className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex">
+              <div className={`w-1.5 flex-shrink-0 ${exp.isTech ? 'bg-indigo-500' : 'bg-gray-300'}`} />
+              <div className="p-7 flex flex-col gap-2 flex-1">
+                <div className="flex items-center justify-between">
+                  <time className="text-xs font-bold uppercase tracking-widest text-gray-400">{exp.period}</time>
+                  {exp.isTech && (
+                    <span className="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg">Tech</span>
+                  )}
+                </div>
+                <h3 className="text-lg font-bold text-gray-900">{exp.role}</h3>
+                <p className={`font-semibold text-sm ${exp.isTech ? 'text-indigo-600' : 'text-gray-500'}`}>{exp.company}</p>
+                <p className="text-gray-500 text-sm leading-relaxed mt-1">{exp.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ── PROJETS SAÉ (pleine largeur) ── */}
+      <div>
+        <h2 className="text-2xl font-bold text-gray-900 flex items-center border-b border-gray-200 pb-4 mb-8">
+          <Code className="w-6 h-6 mr-3 text-indigo-600" />
+          Projets Académiques (SAÉ)
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {IT_PROJECTS.map((project) => (
+            <div
+              key={project.id}
+              className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow flex flex-col"
+            >
+              <div className="flex items-center justify-between mb-4">
+                <div className="p-3 bg-gray-50 rounded-xl">{project.icon}</div>
+                <span className="text-xs font-bold uppercase tracking-wider text-gray-400">
+                  {project.category}
+                </span>
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-2">{project.title}</h3>
+              <p className="text-gray-600 text-sm mb-4 leading-relaxed flex-grow">
+                {project.description}
+              </p>
+              <div className="flex flex-wrap gap-2 mb-4">
+                {project.tech.map((t, idx) => (
+                  <span
+                    key={idx}
+                    className="px-3 py-1 bg-indigo-50 text-indigo-700 text-xs font-semibold rounded-lg"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-600 hover:text-gray-900 transition-colors mt-auto"
+                >
+                  <Github className="w-3.5 h-3.5" />
+                  Voir le code
+                </a>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ── SOFT SKILLS ── */}
+      <div>
+        <h2 className="text-2xl font-bold text-gray-900 flex items-center border-b border-gray-200 pb-4 mb-8">
+          <FileText className="w-6 h-6 mr-3 text-indigo-600" />
+          Soft Skills
+        </h2>
+        <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-wrap gap-4">
+          {SOFT_SKILLS.map((skill, index) => (
+            <div
+              key={index}
+              className="flex items-center bg-gray-50 px-4 py-2 rounded-lg border border-gray-100"
+            >
+              <CheckCircle2 className="w-4 h-4 text-emerald-500 mr-2" />
+              <span className="text-gray-700 font-medium">{skill}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
     </div>
   </div>
 );
 
 // ════════════════════════════════════════════
-// PORTFOLIO — MODE CRÉATIF (Vidéo)
+// RÉALISATIONS VIDÉO
 // ════════════════════════════════════════════
 
-const VIDEO_PROJECTS = [
-  {
-    id: 1,
-    title: 'Mariage de Christophe et Peggy',
-    category: 'Mariage',
-    description: 'Film complet retraçant cette journée magique. Drone, captation au sol et montage cinématographique.',
-    videoUrl: '/videos/mariage_chris.mp4',
-    thumbnail: '/images/minia_mariage.png',
-    youtubeId: 'X2pQgm1iuf4',
-  },
-  {
-    id: 2,
-    title: 'Présentation drone',
-    category: 'Événementiel',
-    description: "Prises de vues aériennes et montage dynamique. Immersion totale grâce aux plans drone 4K.",
-    videoUrl: '/videos/drone_video.mp4',
-    thumbnail: '/images/minia_drone.png',
-    youtubeId: 'UV1yIX4NW1I',
-  },
-];
+export const Portfolio: React.FC = () => {
+  const [filtre, setFiltre] = useState<Categorie | 'Tout'>('Tout');
+  const [ouvert, setOuvert] = useState<Realisation | null>(null);
 
-const PortfolioCreative: React.FC = () => {
-  const [selectedYoutubeId, setSelectedYoutubeId] = useState<string | null>(null);
+  const visibles = filtre === 'Tout' ? REALISATIONS : REALISATIONS.filter((r) => r.categories.includes(filtre));
+  const verticales = visibles.filter((r) => r.format === 'vertical');
+  const horizontales = visibles.filter((r) => r.format === 'horizontal');
 
   return (
-    <div className="bg-gray-900 min-h-screen py-24 px-4 sm:px-6 lg:px-8">
-
-      {/* En-tête */}
-      <div className="max-w-7xl mx-auto mb-20 text-center">
-        <div className="inline-flex items-center justify-center p-3 bg-purple-500/10 rounded-full mb-6">
-          <Film className="w-6 h-6 text-purple-400 mr-2" />
-          <span className="text-purple-200 font-semibold uppercase tracking-wider text-sm">Réalisations</span>
-        </div>
-        <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 tracking-tight">
-          Mon Portfolio
-        </h1>
-        <p className="text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed">
-          Survolez pour un aperçu,{' '}
-          <strong className="text-white">cliquez pour visionner le projet complet</strong>.
+    <div className="min-h-screen bg-brand-ink px-4 py-20 text-white sm:px-6 lg:px-8">
+      <div className="mx-auto mb-12 max-w-7xl text-center">
+        <span className="mb-3 block text-sm font-bold uppercase tracking-widest text-brand-orange">Réalisations</span>
+        <h1 className="mb-5 text-4xl font-extrabold tracking-tight md:text-6xl">Mes vidéos</h1>
+        <p className="mx-auto max-w-2xl text-lg text-white/65">
+          Survolez une vidéo pour un aperçu, cliquez pour la regarder en entier avec le son.
         </p>
       </div>
 
-      {/* Grille vidéos */}
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
-        {VIDEO_PROJECTS.map((project) => (
-          <VideoCard
-            key={project.id}
-            project={project}
-            onClick={() => setSelectedYoutubeId(project.youtubeId)}
-          />
+      <div className="mx-auto mb-12 flex max-w-7xl flex-wrap justify-center gap-2">
+        {(['Tout', ...CATEGORIES] as const).map((c) => (
+          <button
+            key={c}
+            onClick={() => setFiltre(c)}
+            className={`rounded-full px-4 py-2 text-sm font-bold transition-colors ${
+              filtre === c ? 'bg-brand-lime text-brand-ink' : 'border border-white/15 text-white/70 hover:border-white/40 hover:text-white'
+            }`}
+          >
+            {c}
+          </button>
         ))}
       </div>
 
-      {/* Modal YouTube */}
-      {selectedYoutubeId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/95 backdrop-blur-sm">
-          <button
-            onClick={() => setSelectedYoutubeId(null)}
-            className="absolute top-6 right-6 text-white hover:text-purple-400 transition-colors"
-            aria-label="Fermer"
-          >
-            <X size={44} />
-          </button>
-          <div className="w-full max-w-5xl aspect-video rounded-2xl overflow-hidden shadow-2xl border border-white/10">
-            <iframe
-              width="100%"
-              height="100%"
-              src={`https://www.youtube.com/embed/${selectedYoutubeId}?autoplay=1`}
-              title="Lecteur Vidéo"
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-          </div>
+      {verticales.length > 0 && (
+        <div className="mx-auto mb-10 grid max-w-7xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {verticales.map((p) => (
+            <VideoCard key={p.id} projet={p} onOpen={() => setOuvert(p)} />
+          ))}
         </div>
       )}
-    </div>
-  );
-};
 
-const VideoCard = ({
-  project,
-  onClick,
-}: {
-  project: (typeof VIDEO_PROJECTS)[number];
-  onClick: () => void;
-}) => {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [isHovered, setIsHovered] = useState(false);
-
-  const handleMouseEnter = () => {
-    setIsHovered(true);
-    videoRef.current?.play().catch(() => {});
-  };
-
-  const handleMouseLeave = () => {
-    setIsHovered(false);
-    if (videoRef.current) {
-      videoRef.current.pause();
-      videoRef.current.currentTime = 0;
-    }
-  };
-
-  return (
-    <div
-      className="group relative rounded-2xl overflow-hidden cursor-pointer shadow-2xl h-[450px] bg-black border border-gray-800 hover:border-purple-500/50 transition-all"
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      onClick={onClick}
-    >
-      {/* Média */}
-      <div className="absolute inset-0 transform transition-transform duration-700 group-hover:scale-105">
-        <img
-          src={project.thumbnail}
-          alt={project.title}
-          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${isHovered ? 'opacity-0' : 'opacity-100'}`}
-        />
-        <video
-          ref={videoRef}
-          src={project.videoUrl}
-          muted loop playsInline
-          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${isHovered ? 'opacity-100' : 'opacity-0'}`}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80" />
-      </div>
-
-      {/* Infos */}
-      <div className="absolute bottom-0 left-0 w-full p-8 z-10">
-        <span className="inline-block px-3 py-1 bg-purple-600 text-white text-xs font-bold rounded-full mb-3 uppercase">
-          {project.category}
-        </span>
-        <h3 className="text-3xl font-bold text-white mb-2">{project.title}</h3>
-        <p className="text-gray-300 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
-          {project.description}
-        </p>
-      </div>
-
-      {/* Bouton play */}
-      {!isHovered && (
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white/10 backdrop-blur-md p-6 rounded-full border border-white/20">
-          <Play className="w-8 h-8 text-white fill-white" />
+      {horizontales.length > 0 && (
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 md:grid-cols-2">
+          {horizontales.map((p) => (
+            <VideoCard key={p.id} projet={p} onOpen={() => setOuvert(p)} />
+          ))}
         </div>
       )}
+
+      <VideoModal projet={ouvert} onClose={() => setOuvert(null)} />
     </div>
   );
 };

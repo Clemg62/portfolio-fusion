@@ -1,10 +1,10 @@
 {
-  "name": "Clément Gosse — Portfolio",
+  "name": "Clément Gosse — Vidéaste & télépilote drone",
   "short_name": "CG Portfolio",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#4f46e5",
+  "background_color": "#0B0E14",
+  "theme_color": "#0B0E14",
   "icons": [
     {
       "src": "/logo_192.png",

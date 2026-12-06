@@ -1,19 +1,142 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Code, Smartphone, Layout, Terminal, ChevronRight,
-  Database, Zap, Camera, Video, Award, Plane, Scissors
+  Database, Zap, Camera, Video, Award, Plane, Scissors,
+  Building2, Wifi, Globe, Headphones, Download, Linkedin, Github,
+  ArrowRight, Clock, Layers, MapPin
 } from 'lucide-react';
-import { useMode } from '../context/ModeContext';
+
+// ════════════════════════════════════════════
+// À PROPOS — VIDÉASTE
+// ════════════════════════════════════════════
+
+const ATOUTS = [
+  { icon: <Smartphone className="h-6 w-6" />, titre: 'Pensé pour les réseaux', texte: 'Je tourne et je monte directement pour le format vertical, là où vos clients regardent.' },
+  { icon: <Layers className="h-6 w-6" />, titre: 'Tout-en-un', texte: 'Tournage au sol, drone, son, montage, étalonnage et motion design : un seul interlocuteur.' },
+  { icon: <Clock className="h-6 w-6" />, titre: 'Réactif', texte: 'Devis gratuit et réponse sous 24 h.' },
+  { icon: <MapPin className="h-6 w-6" />, titre: 'Proche de vous', texte: 'Basé dans le Var, je me déplace sur la Côte d’Azur et partout en France.' },
+];
+
+const SAVOIR_FAIRE = [
+  {
+    img: '/images/aquaboxe.jpg',
+    icon: <Plane className="h-6 w-6" />,
+    titre: 'Prise de vue aérienne',
+    sousTitre: 'Exploitant drone déclaré DGAC',
+    texte:
+      "Le drone donne de la hauteur et de l'ampleur à votre lieu ou à votre événement. Je prépare chaque vol en respectant la réglementation.",
+  },
+  {
+    img: '/images/gavarnie.jpg',
+    icon: <Camera className="h-6 w-6" />,
+    titre: 'Tournage au sol',
+    sousTitre: 'Hybride Sony, stabilisateur, micros sans fil',
+    texte:
+      "Portraits, action, ambiance : je filme les gens qui vivent votre activité, avec un rendu cinéma et un son propre.",
+  },
+  {
+    img: '/images/motion-tennisballon.jpg',
+    icon: <Scissors className="h-6 w-6" />,
+    titre: 'Montage & motion design',
+    sousTitre: 'Premiere Pro, After Effects, Photoshop',
+    texte:
+      "Rythme, couleurs, sous-titres, titres animés : c'est au montage que votre vidéo prend sa forme finale. Formé chez Editing 360, sur la suite Adobe depuis 2019.",
+  },
+];
 
 export const About: React.FC = () => {
-  const { isIT } = useMode();
-  return isIT ? <AboutIT /> : <AboutCreative />;
+  const navigate = useNavigate();
+
+  return (
+    <div className="flex w-full flex-col bg-brand-ink text-white">
+      <section className="relative overflow-hidden">
+        <div className="pointer-events-none absolute -right-24 top-0 h-96 w-96 rounded-full bg-brand-blue/25 blur-3xl" />
+        <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 py-20 sm:px-6 md:grid-cols-[auto,1fr] lg:px-8 lg:py-28">
+          <div className="mx-auto h-48 w-48 overflow-hidden rounded-full border-4 border-brand-lime shadow-2xl md:h-64 md:w-64">
+            <img src="/images/profil.jpg" alt="Clément Gosse" className="h-full w-full object-cover" />
+          </div>
+          <div>
+            <span className="mb-3 block text-sm font-bold uppercase tracking-widest text-brand-orange">À propos</span>
+            <h1 className="mb-6 text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">
+              Moi, c'est Clément. <span className="text-brand-lime">Vidéaste et télépilote drone.</span>
+            </h1>
+            <div className="space-y-4 text-lg leading-relaxed text-white/75">
+              <p>
+                Je filme depuis 2022 pour des clubs de sport, des coachs, des associations et des particuliers :
+                séances, tournois, portes ouvertes, mariages.
+              </p>
+              <p>
+                Mon objectif est simple : vous livrer des vidéos qui donnent envie de venir chez vous, de réserver
+                votre activité ou de rejoindre votre club.
+              </p>
+            </div>
+            <button
+              onClick={() => navigate('/contact')}
+              className="mt-8 inline-flex items-center rounded-full bg-brand-blue px-7 py-4 font-bold text-white transition-colors hover:bg-brand-lime hover:text-brand-ink"
+            >
+              Parlons de votre projet <ArrowRight className="ml-2 h-5 w-5" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-brand-paper py-24 text-brand-ink">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-16 text-center">
+            <span className="mb-3 block text-sm font-bold uppercase tracking-widest text-brand-blue">Savoir-faire</span>
+            <h2 className="text-4xl font-extrabold tracking-tight md:text-5xl">Du tournage à la livraison</h2>
+          </div>
+          <div className="space-y-16">
+            {SAVOIR_FAIRE.map((s, i) => (
+              <div key={s.titre} className={`flex flex-col items-center gap-10 ${i % 2 ? 'md:flex-row-reverse' : 'md:flex-row'}`}>
+                <div className="w-full md:w-1/2">
+                  <img src={s.img} alt={s.titre} loading="lazy" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-xl" />
+                </div>
+                <div className="md:w-1/2">
+                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-blue text-white">{s.icon}</div>
+                  <h3 className="mb-1 text-3xl font-bold">{s.titre}</h3>
+                  <p className="mb-4 font-semibold text-brand-orange">{s.sousTitre}</p>
+                  <p className="text-lg leading-relaxed text-gray-600">{s.texte}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <h2 className="mb-12 text-center text-4xl font-extrabold tracking-tight md:text-5xl">Pourquoi travailler avec moi</h2>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {ATOUTS.map((a) => (
+              <div key={a.titre} className="rounded-2xl border border-white/10 bg-white/[0.03] p-7">
+                <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-full bg-brand-lime text-brand-ink">{a.icon}</div>
+                <h3 className="mb-2 text-xl font-bold">{a.titre}</h3>
+                <p className="leading-relaxed text-white/65">{a.texte}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-14 flex justify-center">
+            <a
+              href="https://www.linkedin.com/in/clément-gosse-6a7118215"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 font-semibold text-white/80 transition-colors hover:border-white hover:text-white"
+            >
+              <Linkedin className="h-4 w-4" /> Mon LinkedIn
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
 };
 
 // ════════════════════════════════════════════
 // ABOUT — MODE IT
 // ════════════════════════════════════════════
-const AboutIT: React.FC = () => (
+export const AboutIT: React.FC = () => (
   <div className="flex flex-col w-full">
 
     {/* HERO */}
@@ -22,6 +145,16 @@ const AboutIT: React.FC = () => (
       <div className="absolute bottom-20 right-10 w-96 h-96 bg-purple-200/50 rounded-full blur-3xl animate-pulse" />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <div className="flex justify-center mb-6">
+          <div className="w-28 h-28 md:w-36 md:h-36 rounded-full overflow-hidden border-4 border-indigo-200 shadow-2xl">
+            <img
+              src="/images/profil.png"
+              alt="Clément Gosse"
+              className="w-full h-full object-cover"
+              onError={(e) => { e.currentTarget.src = 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=400'; }}
+            />
+          </div>
+        </div>
         <span className="inline-block py-1 px-4 rounded-full bg-indigo-100 text-indigo-700 font-semibold text-sm mb-6 border border-indigo-200">
           Mon Parcours IT
         </span>
@@ -31,11 +164,38 @@ const AboutIT: React.FC = () => (
             au code source.
           </span>
         </h1>
-        <p className="text-xl md:text-2xl text-gray-600 mb-12 leading-relaxed max-w-3xl mx-auto">
-          Actuellement en 2ème année de BUT Informatique en alternance, je me spécialise dans le développement web et la création d'interfaces utilisateur modernes, réactives et accessibles.
+        <p className="text-xl md:text-2xl text-gray-600 mb-10 leading-relaxed max-w-3xl mx-auto">
+          Actuellement en 3e année de BUT Informatique en alternance au sein du Groupe PDM, je développe des compétences en infrastructure réseau, support technique et développement web.
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
+        {/* Liens rapides — visibles dès l'arrivée */}
+        <div className="flex flex-wrap gap-3 justify-center mb-14">
+          <a
+            href="https://www.linkedin.com/in/clément-gosse-6a7118215"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 text-white text-sm font-semibold rounded-lg hover:bg-blue-700 transition-colors shadow-md"
+          >
+            <Linkedin className="w-4 h-4" /> LinkedIn
+          </a>
+          <a
+            href="https://github.com/Clemg62"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-gray-800 text-white text-sm font-semibold rounded-lg hover:bg-gray-900 transition-colors shadow-md"
+          >
+            <Github className="w-4 h-4" /> GitHub
+          </a>
+          <a
+            href="/CV_Clement_Gosse.pdf"
+            download
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white border-2 border-indigo-600 text-indigo-600 text-sm font-semibold rounded-lg hover:bg-indigo-50 transition-colors shadow-sm"
+          >
+            <Download className="w-4 h-4" /> Télécharger mon CV
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {[
             { stat: 'React', label: 'Framework Frontend', sub: 'Composants & Hooks' },
             { stat: 'PWA', label: 'Progressive Web Apps', sub: 'Expérience Mobile First' },
@@ -57,9 +217,82 @@ const AboutIT: React.FC = () => (
 
       <div
         className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce cursor-pointer"
-        onClick={() => document.getElementById('vision-section')?.scrollIntoView({ behavior: 'smooth' })}
+        onClick={() => document.getElementById('alternance-section')?.scrollIntoView({ behavior: 'smooth' })}
       >
         <ChevronRight className="w-8 h-8 text-indigo-400 transform rotate-90" />
+      </div>
+    </section>
+
+    {/* ALTERNANCE — juste après le hero */}
+    <section id="alternance-section" className="py-24 bg-gray-50">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-12">
+          <span className="text-indigo-600 font-bold text-sm uppercase tracking-wide mb-4 block">Expérience Professionnelle</span>
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 tracking-tight">Mon Alternance</h2>
+          <p className="text-gray-500 text-lg">BUT Informatique — Semestre 4 · Janv.–Juin 2026</p>
+        </div>
+
+        {/* Carte entreprise */}
+        <div className="bg-white rounded-3xl p-8 md:p-10 border border-indigo-100 shadow-xl mb-8">
+          <div className="flex flex-col md:flex-row md:items-start gap-6">
+            <div className="flex-shrink-0 w-16 h-16 bg-indigo-600 rounded-2xl flex items-center justify-center shadow-lg">
+              <Building2 className="w-8 h-8 text-white" />
+            </div>
+            <div className="flex-1">
+              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-3">
+                <div>
+                  <h3 className="text-2xl font-bold text-gray-900">Groupe PDM</h3>
+                  <p className="text-indigo-600 font-semibold mt-1">Les Prairies de la Mer · Grimaud (Var)</p>
+                </div>
+                <span className="inline-flex items-center gap-2 bg-green-100 text-green-700 font-semibold text-sm px-4 py-2 rounded-full w-fit">
+                  <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
+                  En cours
+                </span>
+              </div>
+              <p className="text-gray-600 leading-relaxed">
+                Participation Développement Management est un groupe spécialisé dans l'accompagnement d'établissements touristiques haut de gamme. Au sein du service informatique des Prairies de la Mer, je contribue au maintien en condition opérationnelle (MCO) d'une infrastructure réseau robuste à haute activité saisonnière.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Grille des missions */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {[
+            {
+              icon: <Headphones className="w-5 h-5 text-indigo-600" />,
+              bg: 'bg-indigo-50',
+              title: 'Support N1/N2',
+              desc: 'Assistance technique quotidienne (10–15 tickets/jour) auprès des utilisateurs : réception, bureaux, maintenance et sécurité.',
+            },
+            {
+              icon: <Wifi className="w-5 h-5 text-purple-600" />,
+              bg: 'bg-purple-50',
+              title: 'Déploiement Réseau LAN',
+              desc: "Architecture LAN complète pour un système de caisse (L'Addition) : câblage physique, configuration des équipements actifs, troubleshooting.",
+            },
+            {
+              icon: <Zap className="w-5 h-5 text-blue-600" />,
+              bg: 'bg-blue-50',
+              title: 'Domotique Home Assistant',
+              desc: "Conception et déploiement de scénarios d'automatisation YAML pour la gestion intelligente de l'éclairage et de la climatisation.",
+            },
+            {
+              icon: <Globe className="w-5 h-5 text-indigo-600" />,
+              bg: 'bg-indigo-50',
+              title: 'PWA Portfolio',
+              desc: 'Refactoring et enrichissement de cette application web progressive, déployée en production via Vercel.',
+            },
+          ].map(({ icon, bg, title, desc }, i) => (
+            <div key={i} className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md transition-all">
+              <div className={`w-10 h-10 ${bg} rounded-xl flex items-center justify-center mb-4`}>
+                {icon}
+              </div>
+              <h4 className="font-bold text-gray-900 mb-2">{title}</h4>
+              <p className="text-gray-600 text-sm leading-relaxed">{desc}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
 
@@ -167,175 +400,9 @@ const AboutIT: React.FC = () => (
       </div>
     </section>
 
-    <ProfileCard
-      title="Le Développeur"
-      name="Clément Gosse"
-      role="Étudiant Développeur Frontend — BUT Informatique"
-      bio="Curieux, rigoureux et autonome. J'aime transformer des problèmes techniques en solutions graphiques. À la recherche de nouveaux défis pour valider mes acquis et monter en compétences sur des projets réels."
-      cta="Voir mes disponibilités"
-      profileImg="/images/profil.png"
-    />
   </div>
 );
 
-// ════════════════════════════════════════════
-// ABOUT — MODE CRÉATIF
-// ════════════════════════════════════════════
-const AboutCreative: React.FC = () => (
-  <div className="flex flex-col w-full">
-
-    {/* HERO */}
-    <section className="relative overflow-hidden bg-white pt-24 pb-24 lg:pt-32 lg:pb-40">
-      <div className="absolute top-20 left-10 w-72 h-72 bg-indigo-200/50 rounded-full blur-3xl animate-pulse" />
-      <div className="absolute bottom-20 right-10 w-96 h-96 bg-purple-200/50 rounded-full blur-3xl animate-pulse" />
-
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-        <span className="inline-block py-1 px-4 rounded-full bg-purple-100 text-purple-700 font-semibold text-sm mb-6 border border-purple-200">
-          Mon Histoire
-        </span>
-        <h1 className="text-5xl md:text-7xl font-bold text-gray-900 mb-8 leading-tight tracking-tight">
-          Lorsque la passion
-          <span className="block mt-2 bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-indigo-600">
-            devient une profession
-          </span>
-        </h1>
-        <p className="text-xl md:text-2xl text-gray-600 mb-12 leading-relaxed max-w-3xl mx-auto">
-          Après 2 ans de pilotage, j'ai décidé de passer ma formation de télépilote professionnel et d'ouvrir mon auto-entreprise afin de vivre de ma passion pour la création vidéo.
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
-          {[
-            { stat: 'DGAC', label: 'Télépilote Certifié', sub: 'Vols déclarés et sécurisés', color: 'text-indigo-600' },
-            { stat: '4K', label: 'Haute Résolution', sub: 'Prises de vues premium', color: 'text-purple-600' },
-            { stat: '100%', label: 'Sur-mesure', sub: 'Un montage qui vous ressemble', color: 'text-blue-600' },
-          ].map(({ stat, label, sub, color }, i) => (
-            <div key={i} className="bg-white/60 backdrop-blur-md rounded-2xl p-6 border border-gray-100 shadow-xl hover:shadow-2xl transition-all group">
-              <div className={`text-4xl font-black ${color} mb-2 group-hover:scale-110 transition-transform`}>{stat}</div>
-              <div className="text-gray-700 font-medium">{label}</div>
-              <div className="text-sm text-gray-500 mt-1">{sub}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce cursor-pointer"
-        onClick={() => document.getElementById('constat-section')?.scrollIntoView({ behavior: 'smooth' })}
-      >
-        <ChevronRight className="w-8 h-8 text-purple-400 transform rotate-90" />
-      </div>
-    </section>
-
-    {/* LE CONSTAT */}
-    <section id="constat-section" className="py-32 bg-gray-900 text-white relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <div>
-            <span className="text-purple-400 font-bold text-sm uppercase tracking-wider mb-4 block">Le Constat</span>
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
-              Vos souvenirs devraient rester intacts
-              <span className="text-purple-400"> à jamais.</span>
-            </h2>
-            <div className="space-y-6 text-lg text-gray-300 leading-relaxed">
-              <p>
-                <strong className="text-white">Jules et Mélanie, 35 et 33 ans.</strong>{' '}
-                Mariés avec un budget limité à l'époque, ils regrettent de ne pas avoir de belles images de leur mariage. Ils seraient prêts à tout pour revivre ce moment.
-              </p>
-              <p>
-                <strong className="text-white">Hugo, 26 ans.</strong>{' '}
-                Organisateur d'un tournoi de foot, il aimerait immortaliser les matchs, mais les réglementations drone sont trop strictes pour lui.
-              </p>
-              <div className="p-6 bg-purple-900/30 border border-purple-500/30 rounded-2xl mt-8">
-                <p className="text-xl font-semibold text-purple-200 italic">
-                  "Et si la création de vos vidéos devenait simple, professionnelle et sans compromis sur la qualité ?"
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="relative group">
-            <div className="aspect-square rounded-3xl bg-gradient-to-br from-purple-500/20 to-indigo-500/20 flex items-center justify-center overflow-hidden border border-gray-800">
-              <img
-                src="https://images.unsplash.com/photo-1579965342575-16428a7c8881?auto=format&fit=crop&q=80&w=800"
-                alt="Tournage vidéo"
-                className="w-full h-full object-cover rounded-xl opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    {/* MÉTHODE CRÉATIVE */}
-    <section className="py-32 bg-gray-50 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-24 max-w-4xl mx-auto">
-          <span className="text-purple-600 font-bold text-sm uppercase tracking-wide mb-4 block">Ma méthode</span>
-          <h2 className="text-4xl md:text-6xl font-bold text-gray-900 mb-8 tracking-tight">
-            De l'idée à{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-600">l'écran</span>
-          </h2>
-        </div>
-
-        <div className="space-y-24">
-          <ExpertiseBlock
-            imgSrc="https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&q=80&w=800"
-            imgAlt="Drone"
-            icon={<Plane className="w-8 h-8 text-indigo-600" />}
-            bgColor="bg-indigo-100"
-            title="Prise de vue aérienne"
-            subtitle="Télépilote Certifié DGAC"
-            body="Donnez de la hauteur à vos projets. Je gère l'aspect créatif mais aussi toute la partie légale (autorisations de vol) pour des images aériennes spectaculaires."
-            bullets={[
-              { icon: <Award className="w-5 h-5 text-indigo-500" />, text: 'Certification DGAC' },
-              { icon: <Video className="w-5 h-5 text-indigo-500" />, text: 'Vidéo 4K fluide et stabilisée' },
-            ]}
-            reverse={false}
-          />
-
-          <ExpertiseBlock
-            imgSrc="https://images.unsplash.com/photo-1601506521937-0121a7fc2a6b?auto=format&fit=crop&q=80&w=800"
-            imgAlt="Camera"
-            icon={<Camera className="w-8 h-8 text-purple-600" />}
-            bgColor="bg-purple-100"
-            title="Captation au sol"
-            subtitle="Discrétion & Qualité"
-            body="Équipé de matériel moderne (iPhone 15 Pro, stabilisateurs, fond vert, éclairage), je capture les moments sur le vif avec une qualité cinématographique."
-            bullets={[
-              { icon: <Camera className="w-5 h-5 text-purple-500" />, text: 'Matériel léger et polyvalent' },
-              { icon: <Video className="w-5 h-5 text-purple-500" />, text: 'Maîtrise de la lumière et du cadre' },
-            ]}
-            reverse={true}
-          />
-
-          <ExpertiseBlock
-            imgSrc="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&q=80&w=800"
-            imgAlt="Montage"
-            icon={<Scissors className="w-8 h-8 text-blue-600" />}
-            bgColor="bg-blue-100"
-            title="Post-Production"
-            subtitle="L'art de raconter une histoire"
-            body="Formé professionnellement chez EDITING 360, j'utilise la suite Adobe depuis 2019. Rythme, colorimétrie et design sonore : c'est ici que la magie opère."
-            bullets={[
-              { icon: <Video className="w-5 h-5 text-blue-500" />, text: 'Suite Adobe (Premiere Pro, After Effects)' },
-              { icon: <Scissors className="w-5 h-5 text-blue-500" />, text: 'Sound Design & Color Grading' },
-            ]}
-            reverse={false}
-          />
-        </div>
-      </div>
-    </section>
-
-    <ProfileCard
-      title="Qui suis-je ?"
-      name="Clément Gosse"
-      role="Créateur Visuel Freelance"
-      bio="Passionné par l'image depuis toujours, j'accompagne particuliers et entreprises dans la création de leurs contenus vidéos. De la réflexion initiale à l'export final, je mets mon exigence technique et ma sensibilité artistique au service de votre projet."
-      cta="Discutons de votre projet"
-      profileImg="/images/profil.png"
-    />
-  </div>
-);
 
 // ════════════════════════════════════════════
 // SOUS-COMPOSANTS PARTAGÉS
@@ -376,41 +443,3 @@ const ExpertiseBlock = ({
   </div>
 );
 
-const ProfileCard = ({
-  title, name, role, bio, cta, profileImg,
-}: {
-  title: string; name: string; role: string; bio: string; cta: string; profileImg: string;
-}) => (
-  <section className="py-32 bg-white border-t border-gray-100">
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="text-center mb-16">
-        <h2 className="text-4xl font-bold text-gray-900">{title}</h2>
-      </div>
-      <div className="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-3xl p-8 md:p-12 shadow-xl border border-indigo-100 flex flex-col md:flex-row items-center gap-10">
-        <div className="w-48 h-48 md:w-64 md:h-64 flex-shrink-0 rounded-full overflow-hidden border-8 border-white shadow-2xl">
-          <img
-            src={profileImg}
-            alt={name}
-            className="w-full h-full object-cover"
-            onError={(e) => {
-              e.currentTarget.src =
-                'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=400';
-            }}
-          />
-        </div>
-        <div className="text-center md:text-left">
-          <h3 className="text-3xl font-bold text-gray-900">{name}</h3>
-          <p className="text-indigo-600 font-semibold text-lg mt-1 mb-4">{role}</p>
-          <p className="text-gray-600 leading-relaxed mb-6">{bio}</p>
-          <a
-            href="#/contact"
-            className="inline-flex items-center px-6 py-3 bg-indigo-600 text-white font-bold rounded-lg hover:bg-indigo-700 transition-colors shadow-lg"
-          >
-            {cta}
-            <ChevronRight className="w-5 h-5 ml-2" />
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-);

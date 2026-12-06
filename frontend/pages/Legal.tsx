@@ -10,10 +10,10 @@ export const MentionsLegales: React.FC = () => {
           <h2 className="text-xl font-semibold text-gray-800 mb-4">1. Éditeur du site</h2>
           <p className="text-gray-600 leading-relaxed">
             <strong>Nom :</strong> Clément Gosse<br />
-            <strong>Statut :</strong> Étudiant en BUT Informatique (2ème année) & Auto-entrepreneur<br />
+            <strong>Statut :</strong> Vidéaste indépendant · Étudiant en BUT Informatique (3e année)<br />
             <strong>Établissement :</strong> Université Côte d'Azur (IUT)<br />
             <strong>Email :</strong> clementgosse83@gmail.com<br />
-            <strong>Objet du site :</strong> Portfolio étudiant et vitrine professionnelle (développement web & création vidéo/drone).
+            <strong>Objet du site :</strong> Vitrine professionnelle de création vidéo et de prise de vue drone.
           </p>
         </section>
 

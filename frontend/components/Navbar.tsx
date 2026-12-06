@@ -1,47 +1,41 @@
 import React, { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { Menu, X, Code, Film } from 'lucide-react';
-import { useMode } from '../context/ModeContext';
+import { Menu, X } from 'lucide-react';
+
+const NAV_ITEMS = [
+  { path: '/', label: 'Accueil' },
+  { path: '/portfolio', label: 'Réalisations' },
+  { path: '/about', label: 'À propos' },
+  { path: '/contact', label: 'Contact' },
+];
 
 export const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const navigate = useNavigate();
-  const { mode, setMode } = useMode();
-
-  const navItems = [
-    { path: '/', label: 'Accueil' },
-    { path: '/about', label: mode === 'it' ? 'Parcours' : 'À propos' },
-    { path: '/portfolio', label: mode === 'it' ? 'Projets' : 'Réalisations' },
-    { path: '/contact', label: 'Contact' },
-  ];
-
-  const activeColor = mode === 'it' ? 'text-indigo-600' : 'text-purple-600';
-  const activeBg = mode === 'it' ? 'bg-indigo-50' : 'bg-purple-50';
 
   return (
-    <nav className="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-20 items-center">
-
-          {/* Logo */}
-          <div
-            className="flex-shrink-0 cursor-pointer font-bold text-lg text-gray-900 tracking-tight"
+    <nav className="sticky top-0 z-50 w-full border-b border-white/10 bg-brand-ink/90 backdrop-blur-md">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-20 items-center justify-between">
+          <button
+            type="button"
+            className="flex flex-col items-start leading-tight text-white"
             onClick={() => navigate('/')}
           >
-            Clément <span className={mode === 'it' ? 'text-indigo-600' : 'text-purple-600'}>Gosse</span>
-          </div>
+            <span className="text-lg font-extrabold tracking-tight">
+              Clément <span className="text-brand-lime">Gosse</span>
+            </span>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/50">Vidéaste · Drone</span>
+          </button>
 
-          {/* Desktop Nav Links */}
-          <div className="hidden md:flex items-center space-x-8">
-            {navItems.map((item) => (
+          <div className="hidden items-center space-x-8 md:flex">
+            {NAV_ITEMS.map((item) => (
               <NavLink
                 key={item.path}
                 to={item.path}
                 end={item.path === '/'}
                 className={({ isActive }) =>
-                  `text-sm font-medium transition-colors duration-200 ${
-                    isActive ? `${activeColor} font-semibold` : 'text-gray-600 hover:text-gray-900'
-                  }`
+                  `text-sm font-medium transition-colors ${isActive ? 'text-brand-lime' : 'text-white/70 hover:text-white'}`
                 }
               >
                 {item.label}
@@ -49,88 +43,54 @@ export const Navbar: React.FC = () => {
             ))}
           </div>
 
-          {/* Mode Toggle Pill (desktop) */}
-          <div className="hidden md:flex items-center">
-            <div className="flex items-center bg-gray-100 rounded-full p-1 gap-1">
-              <button
-                onClick={() => setMode('it')}
-                className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 ${
-                  mode === 'it'
-                    ? 'bg-indigo-600 text-white shadow-sm'
-                    : 'text-gray-500 hover:text-gray-800'
-                }`}
-              >
-                <Code className="w-4 h-4" />
-                Dev
-              </button>
-              <button
-                onClick={() => setMode('creative')}
-                className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 ${
-                  mode === 'creative'
-                    ? 'bg-purple-600 text-white shadow-sm'
-                    : 'text-gray-500 hover:text-gray-800'
-                }`}
-              >
-                <Film className="w-4 h-4" />
-                Créatif
-              </button>
-            </div>
-          </div>
-
-          {/* Mobile: mini toggle + hamburger */}
-          <div className="flex items-center gap-3 md:hidden">
-            <div className="flex items-center bg-gray-100 rounded-full p-1">
-              <button
-                onClick={() => setMode('it')}
-                className={`p-1.5 rounded-full transition-all duration-200 ${
-                  mode === 'it' ? 'bg-indigo-600 text-white' : 'text-gray-500'
-                }`}
-                aria-label="Mode Développeur"
-              >
-                <Code className="w-4 h-4" />
-              </button>
-              <button
-                onClick={() => setMode('creative')}
-                className={`p-1.5 rounded-full transition-all duration-200 ${
-                  mode === 'creative' ? 'bg-purple-600 text-white' : 'text-gray-500'
-                }`}
-                aria-label="Mode Créatif"
-              >
-                <Film className="w-4 h-4" />
-              </button>
-            </div>
+          <div className="hidden md:block">
             <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="text-gray-600 hover:text-gray-900"
-              aria-label="Ouvrir le menu"
+              type="button"
+              onClick={() => navigate('/contact')}
+              className="rounded-full bg-brand-blue px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-lime hover:text-brand-ink"
             >
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
+              Devis gratuit
             </button>
           </div>
+
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className="text-white/80 hover:text-white md:hidden"
+            aria-label="Ouvrir le menu"
+          >
+            {isOpen ? <X size={26} /> : <Menu size={26} />}
+          </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden bg-white border-t border-gray-100">
-          <div className="px-4 pt-2 pb-6 space-y-1">
-            {navItems.map((item) => (
+        <div className="border-t border-white/10 bg-brand-ink md:hidden">
+          <div className="space-y-1 px-4 pb-6 pt-2">
+            {NAV_ITEMS.map((item) => (
               <NavLink
                 key={item.path}
                 to={item.path}
                 end={item.path === '/'}
                 onClick={() => setIsOpen(false)}
                 className={({ isActive }) =>
-                  `block px-3 py-2.5 rounded-lg text-base font-medium transition-colors ${
-                    isActive
-                      ? `${activeBg} ${activeColor}`
-                      : 'text-gray-600 hover:bg-gray-50'
+                  `block rounded-lg px-3 py-2.5 text-base font-medium transition-colors ${
+                    isActive ? 'bg-white/5 text-brand-lime' : 'text-white/80 hover:bg-white/5'
                   }`
                 }
               >
                 {item.label}
               </NavLink>
             ))}
+            <button
+              type="button"
+              onClick={() => {
+                setIsOpen(false);
+                navigate('/contact');
+              }}
+              className="mt-3 w-full rounded-full bg-brand-blue px-5 py-3 text-base font-bold text-white"
+            >
+              Devis gratuit
+            </button>
           </div>
         </div>
       )}
