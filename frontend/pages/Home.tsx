@@ -99,7 +99,7 @@ export const Home: React.FC = () => {
             <div className="relative aspect-[9/16] w-64 overflow-hidden rounded-[2.2rem] border-[6px] border-white/10 bg-black shadow-2xl shadow-brand-blue/30 sm:w-72">
               <video
                 src="/videos/hero-loop.mp4"
-                poster="/images/aquaboxe.jpg"
+                poster="/images/crosspadel-jeu.jpg"
                 autoPlay
                 muted
                 loop
@@ -107,7 +107,7 @@ export const Home: React.FC = () => {
                 className="h-full w-full object-cover"
               />
               <span className="absolute bottom-4 left-4 rounded-full bg-brand-lime px-3 py-1 text-xs font-bold uppercase text-brand-ink">
-                Aqua Boxe · drone
+                Cross Padel · Gavarnie
               </span>
             </div>
           </div>

@@ -15,18 +15,6 @@ export interface Realisation {
 
 export const REALISATIONS: Realisation[] = [
   {
-    id: 'aquaboxe',
-    titre: 'Aqua Boxe',
-    client: 'Chris, coach sportif',
-    categories: ['Sport', 'Drone'],
-    description:
-      "Une séance d'aqua boxe filmée au sol, dans l'eau et au drone. Un réel vertical livré prêt à publier, avec les infos de réservation du coach.",
-    video: '/videos/aquaboxe.mp4',
-    poster: '/images/aquaboxe.jpg',
-    format: 'vertical',
-    enAvant: true,
-  },
-  {
     id: 'crosspadel',
     titre: 'Portes ouvertes',
     client: 'Cross Padel, La Croix-Valmer',
@@ -49,6 +37,29 @@ export const REALISATIONS: Realisation[] = [
     poster: '/images/gavarnie.jpg',
     format: 'vertical',
     enAvant: true,
+  },
+  {
+    id: 'aquaboxe',
+    titre: 'Aqua Boxe',
+    client: 'Chris, coach sportif',
+    categories: ['Sport', 'Drone'],
+    description:
+      "Une séance d'aqua boxe filmée au sol, dans l'eau et au drone. Un réel vertical livré prêt à publier, avec les infos de réservation du coach.",
+    video: '/videos/aquaboxe.mp4',
+    poster: '/images/aquaboxe.jpg',
+    format: 'vertical',
+    enAvant: true,
+  },
+  {
+    id: 'crosspadel-jeu',
+    titre: 'Sur le terrain',
+    client: 'Cross Padel, La Croix-Valmer',
+    categories: ['Sport'],
+    description:
+      "Les échanges, les volées et les placements des joueurs, filmés au plus près du jeu pendant les portes ouvertes du club.",
+    video: '/videos/crosspadel-jeu.mp4',
+    poster: '/images/crosspadel-jeu.jpg',
+    format: 'vertical',
   },
   {
     id: 'aquaboxe-gopro',
