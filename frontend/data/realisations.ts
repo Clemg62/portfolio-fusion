@@ -51,6 +51,17 @@ export const REALISATIONS: Realisation[] = [
     enAvant: true,
   },
   {
+    id: 'tournoi-sttropez',
+    titre: 'Tournoi de Saint-Tropez',
+    client: 'Cross Padel, La Croix-Valmer',
+    categories: ['Événement', 'Sport'],
+    description:
+      "Le tournoi de Cross Padel à Saint-Tropez : l'accueil, les inscriptions, les matchs et la photo de groupe, en un réel vertical.",
+    video: '/videos/tournoi-sttropez.mp4',
+    poster: '/images/tournoi-sttropez.jpg',
+    format: 'vertical',
+  },
+  {
     id: 'crosspadel-jeu',
     titre: 'Sur le terrain',
     client: 'Cross Padel, La Croix-Valmer',
